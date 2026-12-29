@@ -1,0 +1,54 @@
+{
+  "schema": "ai-flow-preflight/release-v1",
+  "skill": "ai-flow-preflight",
+  "channel": "stable",
+  "version": "1.0.0",
+  "payload": {
+    "path": "ai-flow-preflight-1.0.0.zip",
+    "bytes": 19447,
+    "sha256": "8ab8ff0f81ed2e5e12a09cf0df08d2db09e6b23668deb76c131a59554d143e44"
+  },
+  "files": [
+    {
+      "path": "SKILL.md",
+      "bytes": 7336,
+      "sha256": "db3955098d4c5200fff5b5b8141cbabe3db0fb55abf6685a244cad7d28c9076d"
+    },
+    {
+      "path": "project-config.json",
+      "bytes": 276,
+      "sha256": "7de221a1594a98c5b1fcb160eb42e3bcd35776a524334e437ded627477a1afbb"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "bytes": 341,
+      "sha256": "ebe8374b81804044bda3d220eeb35213d0a6379141ed99f0e44387089d845533"
+    },
+    {
+      "path": "references/rules-and-examples.md",
+      "bytes": 3772,
+      "sha256": "af523f9ac9694a0c59d4847ee19eca2454c9a42194dfaef61580b0b30fbee346"
+    },
+    {
+      "path": "scripts/preflight.py",
+      "bytes": 13389,
+      "sha256": "34e580fc661f4c8a7775a4f08ddaead7813ef142aaea39a29bb97174214b2372"
+    },
+    {
+      "path": "distribution.json",
+      "bytes": 623,
+      "sha256": "caee8e65164d60f147a486a7268319368fe91e3524ea94b1738da46dbe4b4668"
+    },
+    {
+      "path": "references/distribution.md",
+      "bytes": 9725,
+      "sha256": "ae2dc609758201638e322f27d88214c781b932a3e9747dde0fc90ce0d139aeb9"
+    },
+    {
+      "path": "references/update-task.md",
+      "bytes": 2217,
+      "sha256": "f7446653456db4290dbeffeb1e29a04fda566cdad6ae3467fe636a0bbb525bfb"
+    }
+  ],
+  "summary": "首次稳定版：需求与缺陷绑定、MR规范及独立多MR关系；main/proj分支合入后正式提测口径；每周五北京时间14:00检查GitHub正式版本，只通知并等待用户确认升级。"
+}
