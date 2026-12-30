@@ -18,19 +18,23 @@
 
 正式来源为本仓库 main 分支，清单目录为根目录。完整枚举 `ai-flow-preflight-release-X.Y.Z.json`，按三段整数选择唯一最高稳定版；不按字符串或文件日期排序，不接受预览版，最高版清单损坏时停止。
 
-当前已发布稳定版为 **1.0.1**：[安装包](ai-flow-preflight-1.0.1.zip)、[正式发行清单](ai-flow-preflight-release-1.0.1.json)。后续安装以实际枚举到的最高稳定版为准。
+当前已发布稳定版为 **1.1.0**：[安装包](ai-flow-preflight-1.1.0.zip)、[正式发行清单](ai-flow-preflight-release-1.1.0.json)。后续安装以实际枚举到的最高稳定版为准。
 
 固定同一个实际远端提交读取清单和 ZIP，核对版本、字节数、SHA-256及逐文件信息，再完整读取包内 `references/distribution.md` 和 `distribution.json`，使用本机实际路径登记并安装。ZIP 内的 `ai-flow-preflight` 文件夹才是可安装的 Skill。
 
 仅复制文件不会自行生成任务，安装者自己的 Codex 须使用原生本地任务能力完成登记和回读。复用同一 Skill 的已有任务，保留本人暂停/关闭选择；停用或卸载后不自动恢复。没有必要权限或可靠任务能力时说明缺口，不声称已配置成功。机器休眠、退出或断网时不承诺准点。
 
-## 1.0.1：按 MR 意图自动使用
+## 1.1.0：修复无名称的 MR 草稿自动调用
 
-安装后，用户说“帮我写个 MR”“准备合并请求”“创建 MR”或“更新 MR 说明”时，Codex 应自动使用 `ai-flow-preflight`，无需每次手动输入 Skill 名称；也可继续显式输入 `$ai-flow-preflight`。
+**分发包、安装目录和更新任务标识仍为 `ai-flow-preflight`；供 Codex 发现的技能名称现在是 `prepare-mr`。备用显式调用请用 `$prepare-mr`，旧的 `$ai-flow-preflight` 不再是本版发现名称。**
 
-Skill 已在 `agents/openai.yaml` 显式设置 `policy.allow_implicit_invocation: true`，并在发现描述和正文中列出触发场景。自动匹配由宿主执行，本配置不是百分百触发的运行验证；若没有自动使用，可显式调用并检查本机 Skill 是否已被新会话加载。
+Codex 当前默认初始技能列表主要包含名称，可能不包含描述。因此仅在描述中写 MR 意图，仍可能无法被选中；详见[官方技能发现说明](https://learn.chatgpt.com/docs/build-skills)。本版让发现名称直接表达 MR 任务，并保留 `policy.allow_implicit_invocation: true`。
 
-起草或创建/更新前先核对仓库、主工作项和目标分支。默认规则适用于万象 yangzi，不将万象关联标识强套到其他项目；自动使用不等于自动授权提交、推送或合并。本次没有修改万象仓库的 AGENTS.md。1.0.0 包与清单继续保留。
+用户只需说“帮我准备一个 MR”。即便没有仓库、工作项或分支，也先加载本 Skill 的草稿模式，产出带待确认项的可编辑草稿；确认实际项目后再启用万象的工作项标识和绑定规则。自动调用不额外授权提交、推送、真实 MR 或合并。
+
+本次新会话未提及任何 Skill 名称、未读取其他会话，原始工具记录显示它主动执行 `skills__read({package:"prepare-mr"})`，读取的仍是安装目录 `ai-flow-preflight/SKILL.md`，随后仅生成草稿。此前仅修改描述而未改发现名的重测未通过，未发布该中间候选；本次通过记录只覆盖此独立场景，不宣称所有措辞都必然触发。
+
+本版不修改万象仓库 AGENTS.md，不创建或修改定时任务；每周五北京时间14:00、只通知并等待确认升级的策略保持不变。1.0.0 与 1.0.1 正式包及清单继续保留。
 
 ## 安装成功后的新人上手引导
 
@@ -54,7 +58,7 @@ Skill 已在 `agents/openai.yaml` 显式设置 `policy.allow_implicit_invocation
 一个需求使用一个独立 Codex 会话，同需求后续 MR 和相关缺陷可继续原会话。准备、撰写、创建或更新 MR 时应自动使用本 Skill，无需每次输入名称；下面保留显式调用示例作为备用。把占位内容换成真实信息：
 
 ```text
-使用 $ai-flow-preflight 处理需求 <飞书需求完整链接>。
+使用 $prepare-mr 处理需求 <飞书需求完整链接>。
 真实仓库路径：<本机项目checkout路径>。
 本次目标分支：<实际确认的目标分支>。
 先读取适用AGENTS.md、核对origin并绑定当前真实会话；根据实际改动准备MR，写清检查结果和与已有MR的关系，创建后实际回读。提交、推送和创建MR按本次任务已有授权执行。

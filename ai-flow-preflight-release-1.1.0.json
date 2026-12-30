@@ -1,0 +1,55 @@
+{
+  "schema": "ai-flow-preflight/release-v1",
+  "skill": "ai-flow-preflight",
+  "discovery_name": "prepare-mr",
+  "channel": "stable",
+  "version": "1.1.0",
+  "payload": {
+    "path": "ai-flow-preflight-1.1.0.zip",
+    "bytes": 20542,
+    "sha256": "89db54ef6fe026fafbb04d9e3644f3d24695c14d4a7684ab77ade3ba82bef0d9"
+  },
+  "files": [
+    {
+      "path": "SKILL.md",
+      "bytes": 9617,
+      "sha256": "7350fb046d6e46be34fdebf8c5d1afa0d68db8dab9c25c38c227cb613f95fd58"
+    },
+    {
+      "path": "project-config.json",
+      "bytes": 276,
+      "sha256": "7de221a1594a98c5b1fcb160eb42e3bcd35776a524334e437ded627477a1afbb"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "bytes": 353,
+      "sha256": "e8eec063cb2602408cdead0a70c566839c87aaef61a0d858b690ed68f524a41f"
+    },
+    {
+      "path": "references/rules-and-examples.md",
+      "bytes": 3772,
+      "sha256": "af523f9ac9694a0c59d4847ee19eca2454c9a42194dfaef61580b0b30fbee346"
+    },
+    {
+      "path": "scripts/preflight.py",
+      "bytes": 13389,
+      "sha256": "34e580fc661f4c8a7775a4f08ddaead7813ef142aaea39a29bb97174214b2372"
+    },
+    {
+      "path": "distribution.json",
+      "bytes": 658,
+      "sha256": "ec5e0155ad5604723138e51a33e7b8c8968e44724e550d69b05aa8340bb67115"
+    },
+    {
+      "path": "references/distribution.md",
+      "bytes": 9725,
+      "sha256": "ae2dc609758201638e322f27d88214c781b932a3e9747dde0fc90ce0d139aeb9"
+    },
+    {
+      "path": "references/update-task.md",
+      "bytes": 2217,
+      "sha256": "f7446653456db4290dbeffeb1e29a04fda566cdad6ae3467fe636a0bbb525bfb"
+    }
+  ],
+  "summary": "修复无仓库纯草稿请求的自动调用：将发现名称改为prepare-mr，明确先按MR写作意图加载再判断项目；分发包与目录仍为ai-flow-preflight。新会话不提名称的“帮我准备一个MR”已实际读取该Skill并仅生成草稿。备用显式调用改用$prepare-mr。业务仓库、助手逻辑和定时任务不变。"
+}
